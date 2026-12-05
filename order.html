@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>مطعم - الطلبات</title>
+<title>شاي الروغة</title>
 <style>
   body{font-family:Tahoma,Arial,sans-serif;background:#faf3e8;margin:0;padding:14px 14px 120px;color:#333}
   .box{max-width:520px;margin:auto;background:#fff;border-radius:14px;padding:16px;box-shadow:0 2px 10px #0002}
@@ -47,15 +47,26 @@ const firebaseConfig = {
 };
 // ====== عدّل قائمة الطعام هنا (الاسم، السعر، القسم) ======
 const MENU = [
-  {id:'m1', cat:'الوجبات الرئيسية', name:'مندي دجاج',  price:2.500},
-  {id:'m2', cat:'الوجبات الرئيسية', name:'مندي لحم',   price:3.500},
-  {id:'m3', cat:'الوجبات الرئيسية', name:'مشاكيك',     price:3.000},
-  {id:'m4', cat:'الوجبات الرئيسية', name:'برياني دجاج', price:2.000},
-  {id:'s1', cat:'المقبلات',         name:'حمص',        price:0.800},
-  {id:'s2', cat:'المقبلات',         name:'سلطة',       price:0.700},
-  {id:'d1', cat:'المشروبات',        name:'عصير ليمون نعناع', price:1.000},
-  {id:'d2', cat:'المشروبات',        name:'شاي كرك',    price:0.300},
-  {id:'d3', cat:'المشروبات',        name:'ماء',        price:0.200},
+  {id:'h1', cat:'المشروبات الساخنة', name:'كرك الروغة (صغير)', price:0.100},
+  {id:'h2', cat:'المشروبات الساخنة', name:'كرك الروغة (كبير)', price:0.200},
+  {id:'h3', cat:'المشروبات الساخنة', name:'كرك الزعفران', price:0.300},
+  {id:'h4', cat:'المشروبات الساخنة', name:'شاي احمر مختص (صغير)', price:0.400},
+  {id:'h5', cat:'المشروبات الساخنة', name:'شاي احمر مختص (كبير)', price:0.200},
+  {id:'h6', cat:'المشروبات الساخنة', name:'كاسترد', price:0.800},
+  {id:'h7', cat:'المشروبات الساخنة', name:'صينية الروغة', price:2.500},
+  {id:'c1', cat:'المشروبات الباردة', name:'كولد برو', price:1.000},
+  {id:'c2', cat:'المشروبات الباردة', name:'سجنتشر', price:1.500},
+  {id:'c3', cat:'المشروبات الباردة', name:'ايس تي خوخ', price:1.000},
+  {id:'c4', cat:'المشروبات الباردة', name:'كركديه كبير', price:0.500},
+  {id:'c5', cat:'المشروبات الباردة', name:'كركديه صغير', price:0.200},
+  {id:'c6', cat:'المشروبات الباردة', name:'ماء', price:0.100},
+  {id:'f1', cat:'المأكولات', name:'كيك الشاي', price:0.100},
+  {id:'f2', cat:'المأكولات', name:'كرواسون بطاطس عمان', price:0.300},
+  {id:'f3', cat:'المأكولات', name:'كرواسون جبن حلاوة', price:0.300},
+  {id:'f4', cat:'المأكولات', name:'كيكة التمر', price:0.500},
+  {id:'f5', cat:'المأكولات', name:'سينابون', price:0.500},
+  {id:'f6', cat:'المأكولات', name:'خلية نحل', price:0.500},
+  {id:'f7', cat:'المأكولات', name:'كيكة الزعفران', price:0.600},
 ];
 // ============================================
 
@@ -82,7 +93,7 @@ function customerView(){
        <span class="qty"><button data-id="${m.id}" data-d="-1">−</button><b id="q_${m.id}">0</b><button data-id="${m.id}" data-d="1">+</button></span></div>`).join('');
   });
 
-  app.innerHTML = `<h2>🍽️ قائمة الطعام</h2>
+  app.innerHTML = `<h2>☕ شاي الروغة</h2>
     <input id="tbl" type="number" placeholder="رقم الطاولة" value="${esc(params.get('table') || '')}">
     <input id="nm" placeholder="اسمك (اختياري)">
     ${menuHtml}
